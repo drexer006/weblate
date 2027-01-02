@@ -370,6 +370,18 @@ Confirmation links can expire sooner if the
 In Docker, use :envvar:`WEBLATE_SOCIAL_AUTH_EMAIL_VALIDATION_EXPIRED_THRESHOLD`.
 
 
+.. setting:: SOCIAL_AUTH_ENABLE_LAUNCH_BRIDGES
+
+SOCIAL_AUTH_ENABLE_LAUNCH_BRIDGES
+---------------------------------
+
+.. versionadded:: 2027.1
+
+Set to ``["idp_launch"]`` to allow users to :ref:`sign in from an identity
+provider <idp-launch>`. The default is an empty list.
+
+In Docker, use :envvar:`WEBLATE_SOCIAL_AUTH_ENABLE_LAUNCH_BRIDGES`.
+
 .. setting:: SOCIAL_AUTH_SYNC_USERNAME
 
 SOCIAL_AUTH_SYNC_USERNAME
@@ -1452,7 +1464,9 @@ final notice after anonymization. The notice periods start when Weblate queues
 each message. Delivery is best effort. Signing in or using an authenticated
 browser session or Weblate API token, including for Git exports, cancels
 pending removal. Changing the account's primary e-mail address also counts
-as activity and cancels pending removal.
+as activity and cancels pending removal. Confirming a password reset also
+cancels removal, even if the user leaves before setting a new password.
+Requesting a reset alone has no effect on the schedule.
 
 Weblate records authenticated account use at most once per hour per account,
 including read-only browser and API requests, even when this policy is disabled.

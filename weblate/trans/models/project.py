@@ -453,7 +453,7 @@ class Project(models.Model, PathMixin, CacheKeyMixin, LockMixin):
         blank=True,
         null=True,
         related_name="project_secondary_languages",
-        on_delete=models.deletion.CASCADE,
+        on_delete=models.deletion.PROTECT,
     )
     check_flags = models.TextField(
         verbose_name=gettext_lazy("Translation flags"),
@@ -1725,7 +1725,7 @@ class Project(models.Model, PathMixin, CacheKeyMixin, LockMixin):
             try:
                 with transaction.atomic():
                     component.save(force_insert=True)
-            except IntegrityError:
+            except (IntegrityError, ValidationError):
                 if is_glossary:
                     try:
                         return self.component_set.get(name=name, slug=slug)
